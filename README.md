@@ -1,3 +1,3 @@
 # Total Package NJ
 Static site for totalpackagenj.com: `index.html` and `img/`. No build step.
-To turn on the request form, put the email address in `FORM_TO` near the end of `index.html`.
+The request form emails `FORM_TO` (near the end of `index.html`) through formsubmit.co.

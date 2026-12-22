@@ -441,6 +441,7 @@ footer b{color:#fff}
    <h2>Book a <span style="white-space:nowrap">walk-through</span></h2>
    <p class="lead">Tell us about the property and we'll set a time to see it.</p>
    <a class="tel" href="tel:+17326639951">732-663-9951</a>
+   <p style="margin-top:22px"><a href="mailto:totalpackagenj@gmail.com" style="font-weight:700;font-size:19px;overflow-wrap:anywhere">totalpackagenj@gmail.com</a></p>
    <address>Haggan Enterprises, Inc.<br>2404 Tiltons Corner Road, Wall Township, NJ 07719</address>
   </div>
   <div class="callus" id="callus"><h3>Call to set it up</h3>
@@ -463,7 +464,7 @@ footer b{color:#fff}
 
 <footer class="band" style="padding-block:34px"><div class="wrap">
  <div><b>Total Package NJ</b>, the maintenance program from Haggan Enterprises, Inc.<br>2404 Tiltons Corner Road, Wall Township, NJ 07719</div>
- <div>732-663-9951<br>NJ HIC Reg. #13VH08726500</div>
+ <div>732-663-9951<br>totalpackagenj@gmail.com<br>NJ HIC Reg. #13VH08726500</div>
 </div></footer>
 
 <script>
@@ -546,7 +547,7 @@ floor();
 
 /* contact form: put the email that gets the requests in FORM_TO. Requests go through FormSubmit (formsubmit.co).
    While FORM_TO is empty, the form is hidden and visitors are asked to call. */
-const FORM_TO='';
+const FORM_TO='totalpackagenj@gmail.com';
 $('form').hidden=!FORM_TO;$('callus').hidden=!!FORM_TO;
 $('form').addEventListener('submit',async e=>{e.preventDefault();
  const v=i=>$(i).value.trim(),say=(s,bad)=>{$('msg').hidden=false;$('msg').textContent=s;if(bad)$(bad).focus()},b=$('form').querySelector('button');
