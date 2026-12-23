@@ -81,8 +81,8 @@ header .btn{min-height:44px;font-size:16px;padding-inline:16px;white-space:nowra
 @media(prefers-reduced-motion:no-preference){#vb{opacity:1}}
 #air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .say{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:clamp(20px,4.5vh,54px);max-width:1240px;margin-inline:auto;display:grid}
-.say>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility .35s}
-.say>.on{opacity:1;visibility:visible;transform:none}
+.say>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .15s,transform .15s,visibility .15s}
+.say>.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .15s,transform .35s .15s,visibility 0s .15s}
 .say p{font-size:clamp(17px,1.45vw,20px);line-height:1.45;max-width:56ch;margin-top:12px;color:#fff}
 .say h1 span{display:block}@media(min-width:900px){.say h1 span:not(:last-child){display:inline}}@media(max-width:560px){.say .out{display:none}}
 .say h2{font-size:clamp(32px,4.2vw,56px)}@media(max-width:560px){.say h1{font-size:clamp(26px,7.5vw,40px)}}
@@ -206,7 +206,7 @@ footer b{color:#fff}
   <span>Total Package NJ<small>by HEI</small></span>
  </a>
  <nav aria-label="Main"><a href="#cover">What we cover</a><a href="#floors">Floors</a><a href="#plan">Plan your year</a><a href="#how">How it works</a><a href="#hei">About HEI</a></nav>
- <a class="btn red" href="tel:+17326639951"><span class="long">Call&nbsp;</span>732-663-9951</a>
+ <a class="btn red" href="tel:+17326639951"><span class="long" style="margin-right:.32em">Call</span>732-663-9951</a>
 </header>
 
 <main id="top">
@@ -222,7 +222,7 @@ footer b{color:#fff}
    <img id="i3" src="img/summer.webp" width="1920" height="1080" alt="" loading="lazy">
    <video id="v3" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-src="video/summer.mp4"></video>
    <video id="vb" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" data-src="video/build.mp4" poster="img/ground.webp"></video>
-   <div class="tags" id="tb" aria-hidden="true"><span style="left:21%;top:70%">Concrete</span><span style="left:76%;top:73%">Concrete</span></div>
+   <div class="tags" id="tb" aria-hidden="true"><span style="left:21%;top:85%">Concrete</span><span style="left:76%;top:86%">Concrete</span></div>
    <div class="tags" id="t0" aria-hidden="true"><span style="left:14.1%;top:64.7%">Gutters cleared</span><span style="left:34.5%;top:81.5%">Outside water off</span><span style="left:93.0%;top:62.5%">Roof drains cleared</span><span style="left:81.8%;top:59.9%">Heaters tested</span></div>
    <div class="tags" id="t1" aria-hidden="true"><span style="left:15.0%;top:70.0%">Pipes protected</span><span style="left:36.3%;top:81.5%">Generator ready</span><span style="left:26.2%;top:87.2%">Walkways clear</span><span style="left:60.8%;top:80.0%">Floors refinished</span><span style="left:83.0%;top:71.8%">Dock seals checked</span></div>
    <div class="tags" id="t2" aria-hidden="true"><span style="left:11.8%;top:82.1%">Water back on</span><span style="left:37.2%;top:86.5%">Sprinklers started</span><span style="left:63.2%;top:62.5%">Roof inspected</span><span style="left:83.0%;top:73.0%">Dock doors serviced</span></div>
@@ -501,7 +501,7 @@ btns.forEach((b,n)=>b.addEventListener('click',()=>{const p=START+SPAN*(n+.5);if
 /* when the page opens, both buildings go up: concrete, floors, walls, roof */
 function built(){if(!building)return;building=false;tb.style.display='none';vb.style.transition='opacity .5s';vb.style.opacity=0;setTimeout(()=>{vb.pause();vb.style.display='none'},600);paint();roll()}
 function raise(){building=true;let k=-1;load(vb);const stop=setTimeout(()=>{if(vb.currentTime<.05)built()},6000);
- vb.addEventListener('timeupdate',()=>{if(!building)return;const q=vb.currentTime/(vb.duration||4),n=q<.10?0:q<.34?1:q<.68?2:3;tb.style.opacity=q>.02?1:0;if(n!==k){k=n;[...tb.children].forEach(e=>{e.textContent=['Concrete','Floors','Walls','Roof'][n]})}});
+ vb.addEventListener('timeupdate',()=>{if(!building)return;const q=vb.currentTime/(vb.duration||4),n=q<.10?0:q<.34?1:q<.68?2:3;tb.style.opacity=q>.02?1:0;if(n!==k){k=n;[...tb.children].forEach((e,i)=>{e.textContent=['Concrete','Floors','Walls','Roof'][n];e.style.top=[[85,86],[76,78],[70,73],[61,64]][n][i]+'%'})}});
  let at=0,idle=0;const watch=setInterval(()=>{if(!building){clearInterval(watch);return}if(document.hidden)return;if(vb.currentTime>at){at=vb.currentTime;idle=0;return}
   if(vb.paused&&vb.readyState>2){const r=vb.play();r&&r.catch(built)}if(++idle>9)built()},500);
  vb.addEventListener('ended',()=>{load(vids[0]);built()});const q=vb.play();q&&q.catch(()=>{clearTimeout(stop);built()})}
