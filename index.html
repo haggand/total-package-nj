@@ -62,7 +62,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);height:var(--bar);d
 nav,nav a{flex:none}nav{display:flex;gap:24px;margin-inline-start:auto}
 nav a{white-space:nowrap;text-decoration:none;font-weight:620;font-size:16px;padding-block:12px}
 @media(hover:hover){nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--yellow)}}
-header .btn{min-height:44px;font-size:16px;padding-inline:16px;white-space:nowrap}
+header .btn{flex:none;min-height:44px;font-size:16px;padding-inline:16px;white-space:nowrap}@media(max-width:560px){.long{display:none}}
 @media(max-width:1160px){nav{display:none}header .btn{margin-inline-start:auto}}
 @media(max-width:480px){header{gap:16px}header .btn{flex:none;font-size:15px;padding-inline:12px}.logo{font-size:16.5px;font-stretch:100%;gap:9px}.logo small{font-size:13px;margin-top:4px}.logo svg{width:31px;height:30px}.long{display:none}}@media(max-width:380px){.logo{font-size:15px}header{gap:10px;padding-inline:12px}header .btn{padding-inline:10px;font-size:14px}}
 
@@ -501,7 +501,7 @@ btns.forEach((b,n)=>b.addEventListener('click',()=>{const p=START+SPAN*(n+.5);if
 /* when the page opens, both buildings go up: concrete, floors, walls, roof */
 function built(){if(!building)return;building=false;tb.style.display='none';vb.style.transition='opacity .5s';vb.style.opacity=0;setTimeout(()=>{vb.pause();vb.style.display='none'},600);paint();roll()}
 function raise(){building=true;let k=-1;load(vb);const stop=setTimeout(()=>{if(vb.currentTime<.05)built()},6000);
- vb.addEventListener('timeupdate',()=>{if(!building)return;const q=vb.currentTime/(vb.duration||4),n=q<.10?0:q<.34?1:q<.68?2:3;tb.style.opacity=q>.02?1:0;if(n!==k){k=n;[...tb.children].forEach((e,i)=>{e.textContent=['Concrete','Floors','Walls','Roof'][n];e.style.top=[[85,86],[76,78],[70,73],[61,64]][n][i]+'%'})}});
+ vb.addEventListener('timeupdate',()=>{if(!building)return;const q=vb.currentTime/(vb.duration||4),n=q<.10?0:q<.34?1:q<.68?2:3;tb.style.opacity=q>.02?1:0;if(n!==k){k=n;[...tb.children].forEach((e,i)=>{e.textContent=['Concrete','Floors','Walls','Roof'][n];e.style.top=[[85,86],[82,84],[70,73],[61,64]][n][i]+'%'})}});
  let at=0,idle=0;const watch=setInterval(()=>{if(!building){clearInterval(watch);return}if(document.hidden)return;if(vb.currentTime>at){at=vb.currentTime;idle=0;return}
   if(vb.paused&&vb.readyState>2){const r=vb.play();r&&r.catch(built)}if(++idle>9)built()},500);
  vb.addEventListener('ended',()=>{load(vids[0]);built()});const q=vb.play();q&&q.catch(()=>{clearTimeout(stop);built()})}
